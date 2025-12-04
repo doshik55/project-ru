@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EngQuest: Изучай английский играя</title>
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --dark: #2F2E41;
+            --light: #F3F4F6;
+            --card-bg: #ffffff;
+            --success: #00C851;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        /* --- Landing Header --- */
+        header {
+            background-color: var(--card-bg);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            cursor: pointer;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+
+        .nav-btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background-color: #5a52d5;
+        }
+
+        .nav-btn.small {
+            padding: 8px 14px;
+            font-size: 0.85em;
+            border-radius: 16px;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .hero-cta {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-cta .nav-btn.secondary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .hero-cta .nav-btn.secondary:hover {
+            background: #f0f0ff;
+        }
+
+        /* --- Features Section --- */
+        .features {
+            padding: 50px 20px 30px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .feature-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 260px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .feature-box h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        /* --- Courses Section --- */
+        .courses {
+            padding: 20px 20px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .courses-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .courses-header h2 {
+            margin-bottom: 10px;
+        }
+
+        .courses-header p {
+            margin: 0;
+            color: #555;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .course-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 24px 20px 20px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-level-badge {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: rgba(108, 99, 255, 0.1);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 13px;
+            padding: 6px 10px;
+            border-radius: 999px;
+        }
+
+        .course-card h3 {
+            margin: 0 0 6px;
+        }
+
+        .course-tagline {
+            font-size: 0.9em;
+            color: #777;
+            margin-bottom: 10px;
+        }
+
+        .course-meta {
+            font-size: 0.85em;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .course-meta span {
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .course-list {
+            padding-left: 18px;
+            margin: 0 0 16px;
+            font-size: 0.9em;
+            color: #444;
+        }
+
+        .course-btn {
+            margin-top: auto;
+            align-self: flex-start;
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: none;
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .course-btn:hover {
+            background: #5a52d5;
+        }
+
+        /* --- Auth Modal --- */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            padding: 10px;
+        }
+
+        .auth-card {
+            background: #ffffff;
+            border-radius: 20px;
+            max-width: 440px;
+            width: 100%;
+            padding: 30px 26px 24px;
+            box-shadow: 0 14px 40px rgba(0,0,0,0.25);
+            position: relative;
+        }
+
+        .auth-close {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            font-size: 22px;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .auth-card h2 {
+            margin-top: 0;
+            margin-bottom: 6px;
+        }
+
+        .auth-subtitle {
+            margin: 0 0 18px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .auth-form-group {
+            margin-bottom: 14px;
+        }
+
+        .auth-label {
+            display: block;
+            font-size: 0.85em;
+            margin-bottom: 4px;
+            color: #444;
+        }
+
+        .auth-input,
+        .auth-select {
+            width: 100%;
+            padding: 9px 11px;
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            font-size: 0.95em;
+            box-sizing: border-box;
+        }
+
+        .auth-input:focus,
+        .auth-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 1px rgba(108,99,255,0.2);
+        }
+
+        .auth-helper {
+            font-size: 0.78em;
+            color: #777;
+            margin-top: 2px;
+        }
+
+        .auth-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 14px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .auth-agreement {
+            font-size: 0.78em;
+            color: #777;
+            max-width: 240px;
+        }
+
+        .auth-submit {
+            padding: 10px 22px;
+            border-radius: 999px;
+            border: none;
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .auth-submit:hover {
+            background: #5a52d5;
+        }
+
+        .auth-current-course {
+            font-size: 0.8em;
+            background: #f3f4ff;
+            border-radius: 10px;
+            padding: 6px 8px;
+            margin-bottom: 10px;
+            color: #444;
+        }
+
+        .auth-current-course span {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* --- Game Interface (Hidden initially) --- */
+        #game-interface {
+            display: none;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 280px;
+            background-color: var(--dark);
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-profile {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .stat-item span {
+            display: block;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .map-area {
+            flex-grow: 1;
+            background-color: #eef2f5;
+            position: relative;
+            overflow: hidden;
+            padding: 20px 20px 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .map-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .map-course-select label {
+            font-size: 0.85em;
+            color: #555;
+            margin-right: 6px;
+        }
+
+        .map-course-select select {
+            padding: 5px 10px;
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            font-size: 0.9em;
+        }
+
+        .map-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .map-title h2 {
+            margin: 4px 0;
+        }
+
+        .map-title p {
+            margin: 0;
+            color: #555;
+        }
+
+        .mission-path {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 60px;
+            position: relative;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .mission-node {
+            width: 70px;
+            height: 70px;
+            background-color: #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+            border: 4px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            font-size: 14px;
+            margin-bottom: 50px; /* место под подпись */
+        }
+
+        .mission-node.theory {
+            background-color: #cde7ff;
+        }
+
+        .mission-node.practice {
+            background-color: #ddd;
+        }
+
+        .mission-node.boss {
+            background-color: #ffb3c7;
+        }
+
+        .mission-node.active {
+            background-color: var(--primary);
+            color: white;
+            transform: scale(1.1);
+            border-color: var(--secondary);
+            box-shadow: 0 0 20px rgba(108, 99, 255, 0.4);
+        }
+
+        .mission-node.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .mission-node::after {
+            content: attr(data-label);
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 170px;
+            text-align: center;
+            color: var(--dark);
+            font-size: 12px;
+            font-weight: 600;
+            white-space: normal;
+            line-height: 1.2;
+        }
+
+        .line {
+            height: 4px;
+            width: 50px;
+            background-color: #ddd;
+            align-self: center;
+        }
+        .line.active {
+            background-color: var(--primary);
+        }
+
+        /* Course select screen inside game */
+        .course-select-screen {
+            margin-top: 10px;
+        }
+
+        .course-select-screen h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .course-select-screen p {
+            text-align: center;
+            margin-top: 0;
+            color: #555;
+        }
+
+        .course-select-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 15px;
+        }
+
+        .course-select-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 16px 14px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-select-card h3 {
+            margin: 0 0 6px;
+            font-size: 1em;
+        }
+
+        .course-select-card small {
+            font-size: 0.75em;
+            color: #777;
+        }
+
+        .course-select-card p {
+            font-size: 0.85em;
+            margin: 8px 0 12px;
+            color: #555;
+        }
+
+        .course-select-card button {
+            align-self: flex-start;
+        }
+
+        /* Task Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .task-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            width: 500px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 90%;
+        }
+
+        .ai-assistant {
+            background: #f0f0ff;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-style: italic;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ai-icon {
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .option-btn {
+            padding: 15px;
+            border: 2px solid #eee;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 16px;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            background-color: #f9f9ff;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            cursor: pointer;
+            font-size: 20px;
+            color: #aaa;
+        }
+
+        .ai-helper-box {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 300px;
+            font-size: 0.9em;
+        }
+
+        .ai-helper-box p {
+            margin: 5px 0 0;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            font-size: 0.75em;
+            color: #888;
+            opacity: 0.9;
+        }
+
+        .sidebar-footer a {
+            color: #bbb;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 16px;
+            }
+            .hero h1 {
+                font-size: 2.1em;
+            }
+            .map-area {
+                padding: 10px 10px 30px;
+            }
+            #game-interface {
+                flex-direction: column;
+                height: auto;
+            }
+            .sidebar {
+                width: 100%;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .user-profile {
+                border-bottom: none;
+                margin-bottom: 0;
+                padding-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LANDING PAGE -->
+    <div id="landing-page">
+        <header>
+            <div class="logo">EngQuest 🎓</div>
+            <div class="nav-actions">
+                <a href="#courses" class="nav-link">Курсы</a>
+                <span class="nav-link" onclick="openAuth()">Вход</span>
+                <button class="nav-btn" onclick="openAuth()">Начать обучение</button>
+            </div>
+        </header>
+
+        <section class="hero">
+            <h1>Учи английский как в игре</h1>
+            <p>Онлайн-платформа по английскому языку: уровни от A1 до B2, разговорная практика и подготовка к экзаменам — в формате игрового квеста.</p>
+            <div class="hero-cta">
+                <button class="nav-btn" onclick="openAuth()">Начать сейчас</button>
+                <button class="nav-btn secondary" onclick="scrollToCourses()">Посмотреть курсы</button>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-box">
+                <h3>🎮 Геймификация</h3>
+                <p>Уровни, достижения и миссии вместо скучных упражнений. Выполняй задания и открывай новые локации.</p>
+            </div>
+            <div class="feature-box">
+                <h3>🤖 ИИ-наставник</h3>
+                <p>Персональные задания по грамматике, лексике и говорению под твой уровень и цели.</p>
+            </div>
+            <div class="feature-box">
+                <h3>📊 Прозрачный прогресс</h3>
+                <p>Отслеживай свои результаты по темам, времени в обучении и уровню владения английским.</p>
+            </div>
+        </section>
+
+        <!-- COURSES SECTION -->
+        <section class="courses" id="courses">
+            <div class="courses-header">
+                <h2>Курсы английского в EngQuest</h2>
+                <p>Выбери программу под свой уровень и цель — мы превратим обучение в увлекательный квест.</p>
+            </div>
+
+            <div class="course-grid">
+                <div class="course-card">
+                    <div class="course-level-badge">A1</div>
+                    <h3>Стартовый английский</h3>
+                    <p class="course-tagline">С нуля до уверенного базового общения.</p>
+                    <div class="course-meta">
+                        <span>⏱ 8–10 недель</span>
+                        <span>📚 2–3 урока в неделю</span>
+                    </div>
+                    <ul class="course-list">
+                        <li>Азбука, чтение и базовая лексика</li>
+                        <li>Глагол to be, Present Simple</li>
+                        <li>Короткие диалоги из реальной жизни</li>
+                    </ul>
+                    <button class="course-btn" onclick="openAuthWithCourse('A1')">
+                        Записаться на курс
+                    </button>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-level-badge">A2</div>
+                    <h3>Базовый английский</h3>
+                    <p class="course-tagline">Расширяем словарь и уверенность.</p>
+                    <div class="course-meta">
+                        <span>⏱ 8–10 недель</span>
+                        <span>🎯 Цель: уверенное общение</span>
+                    </div>
+                    <ul class="course-list">
+                        <li>Past Simple, Future Simple, модальные глаголы</li>
+                        <li>Топ-лексика для путешествий и учёбы</li>
+                        <li>Практика в формате мини-квестов</li>
+                    </ul>
+                    <button class="course-btn" onclick="openAuthWithCourse('A2')">
+                        Записаться на курс
+                    </button>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-level-badge">B1</div>
+                    <h3>Уверенный английский</h3>
+                    <p class="course-tagline">Для учёбы, работы и путешествий.</p>
+                    <div class="course-meta">
+                        <span>⏱ 10–12 недель</span>
+                        <span>🗣 Speaking-фокус</span>
+                    </div>
+                    <ul class="course-list">
+                        <li>Сложные времена и устойчивые выражения</li>
+                        <li>Длинные диалоги и ролевые игры</li>
+                        <li>Подготовка к собеседованиям и презентациям</li>
+                    </ul>
+                    <button class="course-btn" onclick="openAuthWithCourse('B1')">
+                        Записаться на курс
+                    </button>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-level-badge">Speaking</div>
+                    <h3>Разговорный клуб</h3>
+                    <p class="course-tagline">Практика речи каждую неделю.</p>
+                    <div class="course-meta">
+                        <span>📆 1–2 занятия в неделю</span>
+                        <span>👥 Малые группы</span>
+                    </div>
+                    <ul class="course-list">
+                        <li>Темы: путешествия, работа, хобби</li>
+                        <li>Игровые форматы: дебаты, квизы, role-play</li>
+                        <li>Фидбэк по произношению и ошибкам</li>
+                    </ul>
+                    <button class="course-btn" onclick="openAuthWithCourse('SPEAKING')">
+                        Хочу говорить свободно
+                    </button>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-level-badge">Exam</div>
+                    <h3>Подготовка к экзаменам</h3>
+                    <p class="course-tagline">ОГЭ, ЕГЭ, внутренние экзамены.</p>
+                    <div class="course-meta">
+                        <span>🎯 Индивидуальный план</span>
+                        <span>📈 Прогресс по модулям</span>
+                    </div>
+                    <ul class="course-list">
+                        <li>Грамматика и лексика под формат экзамена</li>
+                        <li>Тренажёр письменной и устной части</li>
+                        <li>Разбор типичных ошибок</li>
+                    </ul>
+                    <button class="course-btn" onclick="openAuthWithCourse('EXAM')">
+                        Готовиться к экзамену
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- REGISTRATION / AUTH MODAL -->
+    <div class="auth-modal" id="auth-modal">
+        <div class="auth-card">
+            <span class="auth-close" onclick="closeAuth()">&times;</span>
+            <h2>Регистрация в EngQuest</h2>
+            <p class="auth-subtitle">Создай аккаунт, выбери курс и начни проходить первые миссии по английскому.</p>
+
+            <div class="auth-current-course" id="current-course-box" style="display:none;">
+                Вы выбрали курс: <span id="current-course-name"></span>
+            </div>
+
+            <form id="auth-form" onsubmit="handleRegister(event)">
+                <div class="auth-form-group">
+                    <label class="auth-label" for="user-name">Имя</label>
+                    <input class="auth-input" type="text" id="user-name" placeholder="Ваше имя" required>
+                </div>
+
+                <div class="auth-form-group">
+                    <label class="auth-label" for="user-email">Email</label>
+                    <input class="auth-input" type="email" id="user-email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="auth-form-group">
+                    <label class="auth-label" for="user-password">Пароль</label>
+                    <input class="auth-input" type="password" id="user-password" minlength="6" placeholder="Минимум 6 символов" required>
+                    <div class="auth-helper">Пароль нужен только для входа — мы не передаём данные третьим лицам.</div>
+                </div>
+
+                <div class="auth-form-group">
+                    <label class="auth-label" for="user-level">Уровень английского</label>
+                    <select class="auth-select" id="user-level" required>
+                        <option value="" disabled selected>Выбери уровень</option>
+                        <option value="A1">A1 — начинаю с нуля</option>
+                        <option value="A2">A2 — знаю базовую грамматику</option>
+                        <option value="B1">B1 — могу общаться в простых ситуациях</option>
+                        <option value="B2+">B2+ — продвинутый уровень</option>
+                        <option value="Не знаю">Не знаю свой уровень</option>
+                    </select>
+                </div>
+
+                <input type="hidden" id="selected-course-hidden" value="">
+
+                <div class="auth-footer">
+                    <p class="auth-agreement">
+                        Нажимая «Продолжить», вы соглашаетесь с обработкой персональных данных и условиями сервиса EngQuest.
+                    </p>
+                    <button type="submit" class="auth-submit">Продолжить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- GAME INTERFACE -->
+    <div id="game-interface">
+        <div class="sidebar">
+            <div class="logo" style="margin-bottom: 20px;">EngQuest</div>
+            <div class="user-profile">
+                <div class="avatar">👨‍🎓</div>
+                <h3 id="username">Студент</h3>
+                <div class="stats">
+                    <div class="stat-item"><span id="level-display">1</span>Уровень</div>
+                    <div class="stat-item"><span id="xp-display">0</span>XP</div>
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                EngQuest · онлайн-платформа по английскому языку<br>
+                <a onclick="goToLanding()">На главную страницу</a>
+            </div>
+        </div>
+
+        <div class="map-area">
+            <div class="map-top-bar">
+                <div class="map-course-select">
+                    <label for="course-select">Текущий курс:</label>
+                    <select id="course-select" onchange="changeCourse(this.value)"></select>
+                </div>
+                <button class="nav-btn small" onclick="goToLanding()">На главную</button>
+            </div>
+
+            <!-- Экран выбора курса внутри игры (если при регистрации курс не выбран) -->
+            <div id="course-select-screen" class="course-select-screen">
+                <h2>Выбери курс, с которого начнёшь</h2>
+                <p>Можно будет переключаться между курсами в любое время.</p>
+                <div class="course-select-grid" id="inner-course-cards">
+                    <!-- Карточки курсов подставляются из JS -->
+                </div>
+            </div>
+
+            <!-- Экран карты миссий -->
+            <div id="map-screen" style="display:none;">
+                <div class="map-title">
+                    <h2 id="map-course-title">Карта миссий</h2>
+                    <p id="map-course-subtitle"></p>
+                </div>
+
+                <div class="mission-path" id="mission-path">
+                    <!-- Миссии отрисовываются из JS -->
+                </div>
+
+                <div class="ai-helper-box">
+                    <strong>AI-наставник:</strong>
+                    <p id="ai-helper-text">Выбери первую миссию, чтобы начать.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK MODAL -->
+    <div class="modal" id="task-modal">
+        <div class="task-card">
+            <span class="close-btn" onclick="closeTask()">&times;</span>
+            <h2 id="task-title">Mission</h2>
+
+            <div class="ai-assistant">
+                <div class="ai-icon">AI</div>
+                <span id="ai-text">Генерирую уникальную задачу для твоего уровня...</span>
+            </div>
+
+            <p id="question-text" style="font-size: 1.2em; margin: 20px 0;">
+                Question text
+            </p>
+
+            <div class="options" id="options-container">
+                <!-- Кнопки вариантов ответа будут подставляться из JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --------- Игровое состояние ----------
+        let userLevel = 1;
+        let userXP = 0;
+        let userName = 'Студент';
+        const xpPerQuestion = 25;
+        const xpToNextLevel = 100;
+
+        let currentCourseId = null;
+        let currentMissionIndexInCourse = 0;
+        let currentQuestionIndex = 0;
+
+        // прогресс по курсам: { courseId: { unlocked: number } }
+        let courseProgress = {};
+
+        // --------- Сохранение / загрузка прогресса ----------
+        function saveProgress() {
+            try {
+                const data = {
+                    userLevel,
+                    userXP,
+                    userName,
+                    courseProgress,
+                    currentCourseId
+                };
+                localStorage.setItem('engquestProgress', JSON.stringify(data));
+            } catch (e) {
+                console.warn('Не удалось сохранить прогресс:', e);
+            }
+        }
+
+        function loadProgress() {
+            try {
+                const raw = localStorage.getItem('engquestProgress');
+                if (!raw) return;
+                const data = JSON.parse(raw);
+
+                if (typeof data.userLevel === 'number') userLevel = data.userLevel;
+                if (typeof data.userXP === 'number') userXP = data.userXP;
+                if (typeof data.userName === 'string') userName = data.userName;
+                if (data.courseProgress && typeof data.courseProgress === 'object') {
+                    courseProgress = data.courseProgress;
+                }
+                if (typeof data.currentCourseId === 'string') {
+                    currentCourseId = data.currentCourseId;
+                }
+
+                const nameElem = document.getElementById('username');
+                if (nameElem) nameElem.innerText = userName;
+                updateStats();
+            } catch (e) {
+                console.warn('Не удалось загрузить прогресс:', e);
+            }
+        }
+
+        window.addEventListener('load', loadProgress);
+
+        // --------- Конфиг курсов ----------
+        const coursesConfig = {
+            A1: {
+                id: 'A1',
+                name: 'Стартовый английский A1',
+                shortLabel: 'A1',
+                subtitle: 'От алфавита и глагола to be до простых диалогов.',
+                helperIntro: 'Начни с теории по алфавиту и глаголу to be, затем переходи к практическим уровням.',
+                difficultyBase: 1
+            },
+            A2: {
+                id: 'A2',
+                name: 'Базовый английский A2',
+                shortLabel: 'A2',
+                subtitle: 'Закрепляем базовую грамматику и расширяем словарь.',
+                helperIntro: 'Сначала повторим времена и модальные глаголы, после — практика на реальных ситуациях.',
+                difficultyBase: 2
+            },
+            B1: {
+                id: 'B1',
+                name: 'Уверенный английский B1',
+                shortLabel: 'B1',
+                subtitle: 'Больше разговорной практики и устойчивых выражений.',
+                helperIntro: 'Теория по сложным временам, затем разговорные уровни и финальный Boss-диалог.',
+                difficultyBase: 3
+            },
+            SPEAKING: {
+                id: 'SPEAKING',
+                name: 'Разговорный клуб',
+                shortLabel: 'Speaking',
+                subtitle: 'Фокус на живом общении и типичных ситуациях.',
+                helperIntro: 'Каждый блок: короткая теория по фразам + практика выбора естественных реплик.',
+                difficultyBase: 2
+            },
+            EXAM: {
+                id: 'EXAM',
+                name: 'Подготовка к экзаменам',
+                shortLabel: 'Exam',
+                subtitle: 'Отработка форматов заданий ОГЭ/ЕГЭ и внутренних экзаменов.',
+                helperIntro: 'Теория по формату и типичным ошибкам, затем тренажёры в стиле экзамена.',
+                difficultyBase: 3
+            }
+        };
+
+        // Темы уровней для разных курсов
+        const topicsByCourse = {
+            A1: [
+                'Алфавит и приветствия',
+                'Глагол to be и местоимения',
+                'Present Simple: я/ты/мы/они',
+                'Present Simple: he/she/it',
+                'Базовые диалоги (знакомство, семья)'
+            ],
+            A2: [
+                'Past Simple: was/were и правильные глаголы',
+                'Past Simple: неправильные глаголы',
+                'Future Simple и конструкция going to',
+                'Модальные глаголы (can, must, should)',
+                'Лексика для путешествий'
+            ],
+            B1: [
+                'Present Perfect vs Past Simple',
+                'Future forms (will, going to, Present Continuous)',
+                'Фразовые глаголы',
+                'Устойчивые выражения и коллокации',
+                'Разговорные диалоги по темам учёбы и работы'
+            ],
+            SPEAKING: [
+                'Small talk: знакомство и хобби',
+                'Вежливые фразы в кафе и магазине',
+                'Разговор по телефону и онлайн',
+                'Обсуждение планов и мечт',
+                'Дискуссии и выражение мнения'
+            ],
+            EXAM: [
+                'Формат и структура экзамена',
+                'Грамматика в тестовых заданиях',
+                'Лексика по типичным темам',
+                'Письменная часть: письмо другу/заявление',
+                'Устная часть: монолог и диалог'
+            ]
+        };
+
+        // ---------- Банки вопросов по сложностям ----------
+        const theoryTemplates = {
+            1: {
+                question: 'Выбери правильный перевод слова <strong>"hello"</strong>:',
+                options: ['пока', 'здравствуйте / привет', 'спасибо', 'извините'],
+                correctIndex: 1,
+                explanation: 'Hello обычно переводится как «здравствуйте» или «привет».'
+            },
+            2: {
+                question: 'Выбери правильный перевод словосочетания <strong>"good morning"</strong>:',
+                options: ['спокойной ночи', 'добрый день', 'доброе утро', 'до свидания'],
+                correctIndex: 2,
+                explanation: '"Good morning" — это «доброе утро».'
+            },
+            3: {
+                question: 'Как правильно сказать по-английски: <strong>«Я студент»</strong>?',
+                options: ['I am student', 'I am a student', 'I student', 'I a student'],
+                correctIndex: 1,
+                explanation: 'В единственном числе обычно нужен артикль: <strong>I am a student</strong>.'
+            },
+            4: {
+                question: 'Как правильно: <strong>«Он уже сделал домашнюю работу»</strong>?',
+                options: [
+                    'He already did his homework.',
+                    'He has already done his homework.',
+                    'He already has did his homework.',
+                    'He already done his homework.'
+                ],
+                correctIndex: 1,
+                explanation: 'В Present Perfect используем <strong>has done</strong>: He has already done his homework.'
+            },
+            5: {
+                question: 'Выбери более естественный вариант для совета:',
+                options: [
+                    'You must to relax more.',
+                    'You should relax more.',
+                    'You can relax more obligatory.',
+                    'You relax more, yes?'
+                ],
+                correctIndex: 1,
+                explanation: 'Для мягкого совета лучше всего подходит <strong>should</strong>.'
+            }
+        };
+
+        const practiceSets = {
+            1: [
+                {
+                    question: 'Complete the sentence:<br><strong>"My friend _____ a student."</strong>',
+                    options: ['are', 'is', 'am', 'be'],
+                    correctIndex: 1,
+                    explanation: 'My friend = he/she, поэтому используем форму <strong>is</strong>.'
+                },
+                {
+                    question: 'Complete the sentence:<br><strong>"They _____ from London."</strong>',
+                    options: ['is', 'are', 'am', 'be'],
+                    correctIndex: 1,
+                    explanation: 'They — множественное число, поэтому <strong>are</strong>.'
+                },
+                {
+                    question: 'Complete the sentence:<br><strong>"I _____ 15 years old."</strong>',
+                    options: ['is', 'are', 'am', 'be'],
+                    correctIndex: 2,
+                    explanation: 'После I используется форма <strong>am</strong>.'
+                }
+            ],
+            2: [
+                {
+                    question: 'Choose the correct option:<br><strong>"She _____ to music every day."</strong>',
+                    options: ['listen', 'listens', 'is listen', 'listening'],
+                    correctIndex: 1,
+                    explanation: 'С he/she/it в Present Simple добавляем -s: <strong>listens</strong>.'
+                },
+                {
+                    question: 'Choose the correct option:<br><strong>"Do you _____ coffee?"</strong>',
+                    options: ['drink', 'drinks', 'are drink', 'to drink'],
+                    correctIndex: 0,
+                    explanation: 'С Do используем начальную форму: <strong>drink</strong>.'
+                },
+                {
+                    question: 'Choose the correct option:<br><strong>"We _____ English on Mondays."</strong>',
+                    options: ['study', 'studies', 'is studying', 'to study'],
+                    correctIndex: 0,
+                    explanation: 'We → форма без -s: <strong>study</strong>.'
+                }
+            ],
+            3: [
+                {
+                    question: 'Choose the correct option:<br><strong>"I _____ my homework yesterday."</strong>',
+                    options: ['do', 'did', 'have done', 'was do'],
+                    correctIndex: 1,
+                    explanation: 'Вчера — Past Simple: <strong>did</strong>.'
+                },
+                {
+                    question: 'Complete the dialogue:<br>"— Where are you from?"<br>"— I\'m _____ Russia."',
+                    options: ['from', 'of', 'at', 'in'],
+                    correctIndex: 0,
+                    explanation: 'Правильно: <strong>I\'m from Russia</strong>.'
+                },
+                {
+                    question: 'Choose the correct word order:<br><strong>"вчера / мы / в парк / ходили"</strong>',
+                    options: [
+                        'Yesterday we went to the park.',
+                        'We yesterday went to the park.',
+                        'We went yesterday to the park.',
+                        'To the park we went yesterday.'
+                    ],
+                    correctIndex: 0,
+                    explanation: 'Наиболее естественный вариант: <strong>Yesterday we went to the park.</strong>'
+                }
+            ],
+            4: [
+                {
+                    question: 'Choose the correct option:<br><strong>"She _____ here since 2020."</strong>',
+                    options: ['lives', 'has lived', 'is living', 'live'],
+                    correctIndex: 1,
+                    explanation: 'С since 2020 подойдёт Present Perfect: <strong>has lived</strong>.'
+                },
+                {
+                    question: 'Choose the correct phrasal verb:<br><strong>"Can you _____ the music? It\'s too loud."</strong>',
+                    options: ['turn off', 'turn up', 'turn on', 'turn out'],
+                    correctIndex: 0,
+                    explanation: 'Если слишком громко — мы <strong>turn off</strong> (выключаем).'
+                },
+                {
+                    question: 'Complete the sentence:<br><strong>"If it _____ tomorrow, we will stay at home."</strong>',
+                    options: ['rains', 'will rain', 'is raining', 'rain'],
+                    correctIndex: 0,
+                    explanation: 'В первом условном в if-части используется Present Simple: <strong>rains</strong>.'
+                }
+            ],
+            5: [
+                {
+                    question: 'Choose the most natural sentence:',
+                    options: [
+                        'I very like this movie.',
+                        'I like very much this movie.',
+                        'I like this movie very much.',
+                        'Very I like this movie.'
+                    ],
+                    correctIndex: 2,
+                    explanation: 'Правильный порядок: <strong>I like this movie very much.</strong>'
+                },
+                {
+                    question: 'Choose the correct option:<br><strong>"If I _____ more time, I would travel a lot."</strong>',
+                    options: ['have', 'had', 'would have', 'will have'],
+                    correctIndex: 1,
+                    explanation: 'В нереальном условии (2-й тип) используем Past Simple: <strong>had</strong>.'
+                },
+                {
+                    question: 'Choose the correct option:<br><strong>"She said that she _____ the project."</strong>',
+                    options: ['has finished', 'had finished', 'will finish', 'is finishing'],
+                    correctIndex: 1,
+                    explanation: 'В косвенной речи после said при прошедшем времени → <strong>had finished</strong>.'
+                }
+            ]
+        };
+
+        const bossSets = {
+            1: [
+                {
+                    question: 'You are at a café. The waiter says:<br><em>"Can I help you?"</em><br>Choose the best reply.',
+                    options: [
+                        'Yes, I can help you.',
+                        "Yes, I'd like a cup of coffee, please.",
+                        "No, you can't.",
+                        'Coffee I want.'
+                    ],
+                    correctIndex: 1,
+                    explanation: "Вежливый ответ-заказ: <strong>Yes, I'd like a cup of coffee, please.</strong>"
+                }
+            ],
+            2: [
+                {
+                    question: 'You meet a new classmate. You say:<br>Choose the best option.',
+                    options: [
+                        'How are your name?',
+                        'What is your name?',
+                        'Who you name?',
+                        'Where is your name?'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'Правильный вопрос: <strong>What is your name?</strong>'
+                }
+            ],
+            3: [
+                {
+                    question: 'Your friend says:<br><em>"Thank you for your help!"</em><br>Choose the best reply.',
+                    options: [
+                        'Please, you are.',
+                        'You are thank.',
+                        "You\'re welcome!",
+                        'No welcome.'
+                    ],
+                    correctIndex: 2,
+                    explanation: "Естественный ответ: <strong>You\'re welcome!</strong>"
+                }
+            ],
+            4: [
+                {
+                    question: 'Job interview: the interviewer asks:<br><em>"Why do you want to work here?"</em><br>Choose the best reply.',
+                    options: [
+                        "Because I need money, of course.",
+                        "Your company has values that I share, and I\'d like to grow here.",
+                        'I don\'t know, my friend told me.',
+                        'Why not?'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'На собеседовании важно показать мотивацию и интерес к компании.'
+                }
+            ],
+            5: [
+                {
+                    question: 'Exam speaking task: You must talk about your future plans.<br>Choose the best opening sentence.',
+                    options: [
+                        'I will say about my future.',
+                        'I want to tell about my future plans and goals.',
+                        'Future is interesting so I speak.',
+                        'My future, I don\'t know.'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'Фраза звучит естественно и чётко вводит тему ответа.'
+                }
+            ]
+        };
+
+        function makeTheoryQuestion(difficulty, topic) {
+            const d = Math.max(1, Math.min(5, difficulty));
+            const tpl = theoryTemplates[d];
+            return {
+                question: tpl.question,
+                options: tpl.options,
+                correctIndex: tpl.correctIndex,
+                explanation: tpl.explanation + ' Тема: «' + topic + '».'
+            };
+        }
+
+        function getPracticeQuestions(difficulty) {
+            const d = Math.max(1, Math.min(5, difficulty));
+            return practiceSets[d];
+        }
+
+        function getBossQuestions(difficulty) {
+            const d = Math.max(1, Math.min(5, difficulty));
+            return bossSets[d];
+        }
+
+        // ---------- Формирование миссий для курса ----------
+        const coursesData = {};
+
+        function createMissionsForCourse(courseId) {
+            const course = coursesConfig[courseId];
+            const topics = topicsByCourse[courseId] || topicsByCourse['A1'];
+            const baseDifficulty = course.difficultyBase || 1;
+            const missions = [];
+
+            for (let level = 1; level <= 5; level++) {
+                const topic = topics[level - 1] || 'Повторение темы';
+                const difficulty = Math.min(5, baseDifficulty + level - 1);
+
+                // Теория T1–T5
+                missions.push({
+                    type: 'theory',
+                    label: 'T' + level,
+                    title: `Теория ${level}: ${topic}`,
+                    aiIntro: `Краткая теория по теме «${topic}». Прочитай объяснение и ответь на контрольный вопрос.`,
+                    questions: [ makeTheoryQuestion(difficulty, topic) ]
+                });
+
+                // Практика 1–5
+                missions.push({
+                    type: 'practice',
+                    label: String(level),
+                    title: `Уровень ${level}: ${topic}`,
+                    aiIntro: `Практикуем тему «${topic}» на примерах и предложениях уровня сложности ${difficulty}.`,
+                    questions: getPracticeQuestions(difficulty)
+                });
+            }
+
+            // Boss
+            const bossDifficulty = Math.min(5, baseDifficulty + 4);
+            missions.push({
+                type: 'boss',
+                label: 'Boss',
+                title: `Boss: финальный квест по курсу «${course.name}»`,
+                aiIntro: 'Финальное испытание: выбираем естественные реплики в диалоге и применяем темы курса в реальных ситуациях.',
+                questions: getBossQuestions(bossDifficulty)
+            });
+
+            return missions;
+        }
+
+        // Инициализация данных по курсам
+        for (const id in coursesConfig) {
+            coursesData[id] = {
+                ...coursesConfig[id],
+                missions: createMissionsForCourse(id)
+            };
+        }
+
+        // ---------- Прокрутка к курсам ----------
+        function scrollToCourses() {
+            const section = document.getElementById('courses');
+            if (section) section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ---------- Модальное окно регистрации ----------
+        function openAuth() {
+            document.getElementById('auth-modal').style.display = 'flex';
+        }
+
+        function openAuthWithCourse(courseId) {
+            const box = document.getElementById('current-course-box');
+            const span = document.getElementById('current-course-name');
+            const hidden = document.getElementById('selected-course-hidden');
+
+            const course = coursesConfig[courseId];
+            box.style.display = 'block';
+            span.textContent = course ? course.name : 'Курс';
+            hidden.value = courseId;
+
+            openAuth();
+        }
+
+        function closeAuth() {
+            document.getElementById('auth-modal').style.display = 'none';
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('user-name').value.trim();
+            const level = document.getElementById('user-level').value;
+            const selectedCourseId = document.getElementById('selected-course-hidden').value;
+
+            if (name) {
+                userName = name;
+                document.getElementById('username').innerText = name;
+            }
+
+            console.log('User level:', level);
+            console.log('Selected course:', selectedCourseId || 'не выбран');
+
+            if (selectedCourseId) {
+                currentCourseId = selectedCourseId;
+            } else {
+                currentCourseId = null;
+            }
+
+            saveProgress();
+            closeAuth();
+            startGame();
+            alert('Добро пожаловать в EngQuest, ' + userName + '!');
+        }
+
+        // ---------- Запуск игрового интерфейса ----------
+        function startGame() {
+            document.getElementById('landing-page').style.display = 'none';
+            document.getElementById('game-interface').style.display = 'flex';
+
+            initCourseSelectControls();
+
+            if (currentCourseId) {
+                showMapScreen();
+                changeCourse(currentCourseId);
+            } else {
+                showCourseSelectScreen();
+            }
+        }
+
+        function goToLanding() {
+            document.getElementById('game-interface').style.display = 'none';
+            document.getElementById('landing-page').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ---------- Экран выбора курса / карта ----------
+        function showCourseSelectScreen() {
+            document.getElementById('course-select-screen').style.display = 'block';
+            document.getElementById('map-screen').style.display = 'none';
+        }
+
+        function showMapScreen() {
+            document.getElementById('course-select-screen').style.display = 'none';
+            document.getElementById('map-screen').style.display = 'block';
+        }
+
+        function initCourseSelectControls() {
+            const select = document.getElementById('course-select');
+            const innerCards = document.getElementById('inner-course-cards');
+
+            if (select.options.length === 0) {
+                for (const id in coursesConfig) {
+                    const course = coursesConfig[id];
+                    const opt = document.createElement('option');
+                    opt.value = course.id;
+                    opt.textContent = course.name;
+                    select.appendChild(opt);
+
+                    const card = document.createElement('div');
+                    card.className = 'course-select-card';
+                    card.innerHTML = `
+                        <h3>${course.name}</h3>
+                        <small>${course.shortLabel}</small>
+                        <p>${course.subtitle}</p>
+                    `;
+                    const btn = document.createElement('button');
+                    btn.className = 'nav-btn small';
+                    btn.textContent = 'Начать курс';
+                    btn.onclick = () => {
+                        currentCourseId = course.id;
+                        select.value = course.id;
+                        showMapScreen();
+                        changeCourse(course.id);
+                    };
+                    card.appendChild(btn);
+                    innerCards.appendChild(card);
+                }
+            }
+
+            if (currentCourseId && coursesConfig[currentCourseId]) {
+                select.value = currentCourseId;
+            }
+        }
+
+        function changeCourse(courseId) {
+            if (!courseId || !coursesData[courseId]) return;
+
+            currentCourseId = courseId;
+            if (!courseProgress[courseId]) {
+                courseProgress[courseId] = { unlocked: 0 };
+            }
+
+            const course = coursesData[courseId];
+            document.getElementById('map-course-title').innerText = 'Карта миссий: ' + course.name;
+            document.getElementById('map-course-subtitle').innerText = course.subtitle;
+            document.getElementById('ai-helper-text').innerText = course.helperIntro;
+
+            saveProgress();
+            showMapScreen();
+            buildMissionPath();
+        }
+
+        // ---------- Построение карты миссий ----------
+        function buildMissionPath() {
+            const path = document.getElementById('mission-path');
+            path.innerHTML = '';
+
+            const course = coursesData[currentCourseId];
+            const missions = course.missions;
+            const progress = courseProgress[currentCourseId] || { unlocked: 0 };
+            const unlockedIndex = progress.unlocked;
+
+            missions.forEach((mission, index) => {
+                if (index > 0) {
+                    const line = document.createElement('div');
+                    line.className = 'line';
+                    if (index - 1 < unlockedIndex) {
+                        line.classList.add('active');
+                    }
+                    path.appendChild(line);
+                }
+
+                const node = document.createElement('div');
+                node.className = 'mission-node ' + mission.type;
+                node.dataset.label = mission.label + '. ' + mission.title;
+                node.textContent = mission.type === 'boss' ? 'Boss' : mission.label;
+
+                if (index > unlockedIndex) {
+                    node.classList.add('locked');
+                } else {
+                    node.onclick = () => openTask(index);
+                }
+
+                if (index === unlockedIndex) {
+                    node.classList.add('active');
+                }
+
+                path.appendChild(node);
+            });
+        }
+
+        // ---------- Работа с миссиями ----------
+        function openTask(missionIndex) {
+            const course = coursesData[currentCourseId];
+            const progress = courseProgress[currentCourseId];
+
+            if (missionIndex > progress.unlocked) return;
+
+            currentMissionIndexInCourse = missionIndex;
+            currentQuestionIndex = 0;
+
+            document.getElementById('task-modal').style.display = 'flex';
+            renderQuestion();
+        }
+
+        function closeTask() {
+            document.getElementById('task-modal').style.display = 'none';
+        }
+
+        function renderQuestion() {
+            const course = coursesData[currentCourseId];
+            const mission = course.missions[currentMissionIndexInCourse];
+            const questionData = mission.questions[currentQuestionIndex];
+
+            document.getElementById('task-title').innerText = mission.title;
+            const aiText = document.getElementById('ai-text');
+            aiText.style.color = '#555';
+            aiText.innerHTML = mission.aiIntro;
+
+            document.getElementById('question-text').innerHTML = questionData.question;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            questionData.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(index);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            const course = coursesData[currentCourseId];
+            const mission = course.missions[currentMissionIndexInCourse];
+            const questionData = mission.questions[currentQuestionIndex];
+            const optionsContainer = document.getElementById('options-container');
+            const buttons = optionsContainer.querySelectorAll('.option-btn');
+            const aiText = document.getElementById('ai-text');
+
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (selectedIndex === questionData.correctIndex) {
+                buttons[selectedIndex].style.backgroundColor = '#00C851';
+                buttons[selectedIndex].style.color = 'white';
+                aiText.style.color = '#00C851';
+                aiText.innerHTML = 'Верно! ' + questionData.explanation;
+
+                addXP(xpPerQuestion);
+
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    if (currentQuestionIndex < mission.questions.length) {
+                        renderQuestion();
+                    } else {
+                        closeTask();
+                        alert('🎉 Миссия завершена! Ты получил ' +
+                            (xpPerQuestion * mission.questions.length) + ' XP.');
+                        unlockNextMissionForCourse(currentCourseId, currentMissionIndexInCourse);
+                    }
+                }, 900);
+            } else {
+                buttons[selectedIndex].style.backgroundColor = '#ff4444';
+                buttons[selectedIndex].style.color = 'white';
+                aiText.style.color = '#ff4444';
+                aiText.innerHTML = 'Это неверно. ' + questionData.explanation;
+
+                setTimeout(() => {
+                    buttons.forEach((btn) => {
+                        btn.disabled = false;
+                        btn.style.backgroundColor = 'white';
+                        btn.style.color = 'inherit';
+                    });
+                    aiText.style.color = '#555';
+                }, 1500);
+            }
+        }
+
+        // ---------- XP и уровни ----------
+        function addXP(amount) {
+            userXP += amount;
+            if (userXP >= xpToNextLevel) {
+                userLevel++;
+                userXP = userXP - xpToNextLevel;
+                alert('🆙 Level Up! Теперь ты уровень ' + userLevel);
+            }
+            updateStats();
+            saveProgress();
+        }
+
+        function updateStats() {
+            document.getElementById('xp-display').innerText = userXP;
+            document.getElementById('level-display').innerText = userLevel;
+        }
+
+        // ---------- Разблокировка миссий ----------
+        function unlockNextMissionForCourse(courseId, completedMissionIndex) {
+            const course = coursesData[courseId];
+            const missions = course.missions;
+            const progress = courseProgress[courseId] || { unlocked: 0 };
+
+            if (completedMissionIndex >= progress.unlocked && completedMissionIndex < missions.length - 1) {
+                courseProgress[courseId] = { unlocked: completedMissionIndex + 1 };
+                saveProgress();
+                buildMissionPath();
+            } else if (completedMissionIndex === missions.length - 1) {
+                alert('🏆 Ты прошёл все миссии курса «' + course.name + '»!');
+                saveProgress();
+            }
+        }
+    </script>
+</body>
+</html>
